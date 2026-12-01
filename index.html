@@ -161,12 +161,12 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
 <div class="wrap">
   <header class="bar">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">b</span>b.unit</a>
-    <nav aria-label="Main"><a href="#how">How it works</a><a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">by brrrt</a><a class="cta" href="#request">Request access</a></nav>
+    <nav aria-label="Main"><a href="#how">How it works</a><a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">by brrrt</a><a class="cta" href="#request">Early access</a></nav>
   </header>
 
   <h1 id="top">Your agent finds every event that needs a sound. b.unit makes them.</h1>
   <p class="lede">An MCP server for game studios. Connect it to the coding agent you already use; it reads your game, <b>we generate sound and music for each event in minutes</b>, your team keeps what fits, and the agent puts it in the build.</p>
-  <div class="herocta"><a class="cta" href="#request">Request access</a><span>Works with Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT</span></div>
+  <div class="herocta"><a class="cta" href="#request">Early access</a><span>Works with Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT</span></div>
 
   <figure class="fig">
     <div class="figbar"><span><b>Fig. 1</b> · a session with b.unit connected</span><span>example game · Turbo Pigeon · Unity</span></div>
@@ -196,7 +196,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     </div>
     <div>
       <h2>In the console</h2>
-      <p>Whoever owns the sound listens and keeps a take, or decides an event stays silent. No audio words needed.</p>
+      <p>Choose your favorite takes, edit them or just let it do its thing: our system is trained for the best picks.</p>
       <div class="mini" aria-hidden="true">
         <div class="take"><span>Take 1</span><span class="wf">▂▃▅▆▅▃▂▃▄▃▂▂</span><span>0.6s</span></div>
         <div class="take kept"><span>Take 2</span><span class="wf">▃▅▇▆▅▄▃▄▅▃▂▂</span><span>0.6s</span><em>kept</em></div>
@@ -205,7 +205,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     </div>
     <div>
       <h2>In your project</h2>
-      <p>The agent downloads what you kept and wires each file to its event, the same way it writes the rest of your code.</p>
+      <p>Already wired to the code, your selections will be integrated with a click in seconds.</p>
       <div class="tree" aria-hidden="true">Assets/
   Audio/b.unit/
     <b>jump_02.ogg</b>
@@ -232,7 +232,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
         <div class="pf"><label for="b-size">&gt; team</label><select id="b-size" name="size" required><option value="">how many people?</option><option>just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
         <div class="pf"><label for="b-type">&gt; game</label><select id="b-type" name="type" required><option value="">what kind of game?</option><option>casual / puzzle</option><option>arcade / action</option><option>slots / casino</option><option>platformer</option><option>strategy / sim</option><option>rpg / adventure</option><option>something else</option></select></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="go" type="submit" id="goBtn"><span>request access</span><span aria-hidden="true">enter ↵</span></button>
+        <button class="go" type="submit" id="goBtn"><span>early access</span><span aria-hidden="true">enter ↵</span></button>
         <details class="fine priv"><summary>Used only to decide when to invite you and to email you about it. <span class="u">privacy notice</span></summary>
           <div class="privtxt">
             <p><b>Who:</b> BRRRT, LDA (Portugal) runs b.unit and is responsible for this data.</p>
@@ -365,7 +365,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     last = { email: f.email.value.trim(), studio: f.studio.value.trim(), team: f.size.value, game: f.type.value };
     post(last)
       .then(function () { form.hidden = true; document.getElementById('sent').hidden = false; track('site.request_sent', { team: last.team, game: last.game }); })
-      .catch(function () { track('site.request_failed'); err.textContent = 'couldn’t send. try again in a moment.'; err.hidden = false; gob.disabled = false; gob.firstChild.textContent = 'request access'; });
+      .catch(function () { track('site.request_failed'); err.textContent = 'couldn’t send. try again in a moment.'; err.hidden = false; gob.disabled = false; gob.firstChild.textContent = 'early access'; });
   });
 })();
 </script>
