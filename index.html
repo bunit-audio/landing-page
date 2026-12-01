@@ -258,6 +258,24 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
 <script>
 (function () {
   var cur = null, curRow = null;
+  // Music plays through Web Audio, not <audio>: an <audio> loop leaves a gap at
+  // the seam, and MP3 pads both ends with silence. A buffer source loops between
+  // exact points instead: from the first sound to the take's own length
+  // (m[4] samples at 44.1 kHz), whichever way the browser's decoder trims.
+  var ctx = null, beds = {};
+  function audioCtx() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; ctx = new C(); } return ctx; }
+  function bed(url, samples) {
+    return beds[url] || (beds[url] = fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (ok, no) { audioCtx().decodeAudioData(a, ok, no); }); })
+      .then(function (buf) {
+        var d = buf.getChannelData(0), i = 0;
+        while (i < d.length && Math.abs(d[i]) < 1e-4) i++;   // the encoder's leading silence, if the decoder kept it
+        var start = i / buf.sampleRate;
+        return { buf: buf, start: start, end: Math.min(buf.duration, start + samples / 44100) };
+      })
+      .catch(function (e) { delete beds[url]; throw e; }));
+  }
   function stop() { if (cur) { cur.pause(); cur = null; } if (curRow) { curRow.classList.remove('on'); curRow = null; } }
   function rows(id, list, delay0, isMusic) {
     var box = document.getElementById(id);
@@ -274,9 +292,21 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
         if (isMusic) {                       // music: one bed at a time, tap again to stop
           var same = curRow === r; stop(); if (same) return;
           track('site.sound_played', { kind: 'music', name: m[0] });
-          var a = new Audio(m[3]); a.loop = looping; cur = a; curRow = r; r.classList.add('on');
-          a.onended = function () { if (cur === a) stop(); };
-          var p = a.play(); if (p && p.catch) p.catch(stop); return;
+          var c = audioCtx(); if (c.resume) c.resume();   // inside the click, or iOS keeps it silent
+          var src = null, gone = false, mine = {
+            pause: function () { gone = true; if (src) { src.onended = null; try { src.stop(); } catch (e) {} } },
+            setLoop: function (v) { if (src) src.loop = v; }
+          };
+          cur = mine; curRow = r; r.classList.add('on');
+          bed(m[3], m[4]).then(function (b) {
+            if (gone) return;
+            src = c.createBufferSource(); src.buffer = b.buf;
+            src.loop = looping; src.loopStart = b.start; src.loopEnd = b.end;
+            src.connect(c.destination);
+            src.onended = function () { if (cur === mine) stop(); };
+            src.start(0, b.start);
+          }).catch(function () { if (cur === mine) stop(); });
+          return;
         }
         track('site.sound_played', { kind: 'sfx', name: m[0] });
         var s = new Audio(m[3]); r._n = (r._n || 0) + 1; r.classList.add('on');      // stays purple while any copy is playing
@@ -289,7 +319,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
         if (lb) {
           e.stopPropagation(); looping = !looping;
           lb.setAttribute('aria-pressed', looping); var st = lb.querySelector('.st'); st.textContent = looping ? 'on' : 'off'; st.classList.toggle('on', looping);
-          if (curRow === r && cur) cur.loop = looping;
+          if (curRow === r && cur) cur.setLoop(looping);
           return;
         }
         go();
@@ -299,7 +329,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     });
   }
   rows('m-sfx', [['take 1', 'coins of fun', '▃▅▇▆▆▅▄▃▃▂', 'audio/coins-of-fun.mp3'], ['take 2', 'coin abundance', '▂▄▆▇▆▅▄▃▂▂', 'audio/coin-abundance.mp3'], ['take 3', 'snappy coins', '▇▆▅▄▃▃▂▂▁▁', 'audio/snappy-coins.mp3']], 2.2, false);
-  rows('m-mus', [['track 1', '', '▃▅▃▅▆▅▃▅▆▅', 'audio/track-1.mp3'], ['track 2', '', '▅▃▅▆▃▅▆▅▃▅', 'audio/track-2.mp3'], ['track 3', '', '▄▆▄▃▅▇▅▃▄▆', 'audio/track-3.mp3']], 3.3, true);
+  rows('m-mus', [['track 1', '', '▃▅▃▅▆▅▃▅▆▅', 'audio/track-1.mp3', 2314368], ['track 2', '', '▅▃▅▆▃▅▆▅▃▅', 'audio/track-2.mp3', 2315250], ['track 3', '', '▄▆▄▃▅▇▅▃▄▆', 'audio/track-3.mp3', 2315250]], 3.3, true);
 
   document.getElementById('copy').addEventListener('click', function () {
     var b = this, code = b.previousElementSibling;
