@@ -1,23 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>b.unit · gen audio made for games</title>
-<meta name="description" content="An MCP server for game studios. Your agent finds every event that needs a sound. b.unit makes them.">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABnklEQVR4Xu2XS0sCURzFzzhq4iujSApfiC7KnbvWQdQiiqggcNEiP0Jtahm0CVoFQS6DqIUELQI/QRC0kwpRfKRUFCLamOM8YgYihiQvF2Q2c3YDc+f87vnfA3eYnc1bGTrKpKO3KgPASED3BMykLVhOhDAz61VfFwQJu8k70qX/SvcEDAAjAeIW9FIw4sTCWgCTATskUUbhqYlMuoKXapu4IdQAE347kttTsFh/pxiLjyAac+Pk4AHV0icRBNUZYMBgcSOoMf+RdYjFUiJEZK6IKgHWzKBW4XBxmkebExCMuLC+FYbbY1U/qoxmdNyGj7evviBUCUiSjJvLMhp1HnxHQi7bQCb9rDHzhx19zanvAwqAKGovUu+v2t063ZbBARCJ8KJHNQKTiQHLMhqOMa9N89xqdok4qQHmV/1weSxqE6LTw5hb8WkMKwWyGlK1QBRk+EIO7B3Fe+6ynG8RNYD6EMqQcX1eQpeX/gAorbg6KxLFTw2gqFbmkDp8RDHXBN8R0eZEZO/rON7Poloki18RY/yYEA9rQDIAjAS+AXJmeTNK8pEAAAAAAElFTkSuQmCC">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>b.unit · AI sound effects and music for games, via MCP</title>
+<meta name="description" content="b.unit is an MCP server that makes sound effects and music for your game. Your coding agent finds every event that needs a sound; your team keeps what fits.">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#141414">
 <link rel="canonical" href="https://bunit.ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bunit.ai/">
 <meta property="og:site_name" content="b.unit">
-<meta property="og:title" content="b.unit · gen audio made for games">
-<meta property="og:description" content="An MCP server for game studios. Your agent finds every event that needs a sound. b.unit makes them.">
+<meta property="og:title" content="b.unit · AI sound effects and music for games, via MCP">
+<meta property="og:description" content="b.unit is an MCP server that makes sound effects and music for your game. Your coding agent finds every event that needs a sound; your team keeps what fits.">
 <meta property="og:image" content="https://bunit.ai/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="b.unit: Your agent finds every event that needs a sound. b.unit makes them.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://bunit.ai/#website","url":"https://bunit.ai/","name":"b.unit","alternateName":"bunit","publisher":{"@id":"https://bunit.ai/#org"}},
+ {"@type":"Organization","@id":"https://bunit.ai/#org","name":"b.unit","url":"https://bunit.ai/","logo":"https://bunit.ai/apple-touch-icon.png","email":"info@bunit.ai",
+  "parentOrganization":{"@type":"Organization","name":"BRRRT, LDA","alternateName":"brrrt","url":"https://www.brrrt.audio/","address":{"@type":"PostalAddress","addressCountry":"PT"}}},
+ {"@type":"SoftwareApplication","@id":"https://bunit.ai/#app","name":"b.unit","url":"https://bunit.ai/","applicationCategory":"MultimediaApplication","operatingSystem":"Any",
+  "description":"An MCP server that makes sound effects and music for games. A coding agent finds every event in the game that needs a sound; b.unit generates takes for each one, the team keeps what fits, and the agent wires them into the build.",
+  "featureList":["Finds sound events in Unity, Unreal, Godot, web, Roblox and GameMaker projects","Generates sound effects and looping music for each event","Works with Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT","Wires the chosen takes into the game code"],
+  "publisher":{"@id":"https://bunit.ai/#org"},"image":"https://bunit.ai/og.png"}
+]}
+</script>
 <script>
 // Analytics: PostHog (EU), the same project as the app, only on bunit.ai.
 // persistence 'memory' keeps nothing on the device (no cookie, no storage), so
@@ -34,6 +45,11 @@ function track(event, props) { try { if (window.posthog && posthog.__loaded) pos
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/posthog-js@1.417.1/dist/array.js" integrity="sha384-XF/SqzrrJAoYAfc/S5HY3p7L30NmUtlRWUQKPOJ8NtbTvLwueH12O4jh45ZznyR7" crossorigin="anonymous" onload="bunitAnalytics()"></script>
 <style>
+/* IBM Plex Mono, latin subset, self-hosted (SIL OFL 1.1: fonts/OFL.txt) */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-mono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/ibm-plex-mono-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark}
 html{scroll-behavior:smooth}
 body{margin:0;background:#141414}
@@ -140,6 +156,12 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
 .go[disabled]{opacity:.6;cursor:wait}
 .bar nav a.brrrt,.foot a.brrrt{color:#b4a6f2;font-weight:600;text-decoration:none}
 .bar nav a.brrrt:hover,.foot a.brrrt:hover{color:#f4f4f2}
+.faq{padding:72px 0 88px;border-top:1.5px solid #3a3a36}
+.faq > h2{margin:0 0 32px;font-size:clamp(26px,2.8vw,36px);line-height:1.15;letter-spacing:-0.02em}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:0 56px}
+.qa h3{margin:0 0 8px;font-size:16px;line-height:1.4}
+.qa p{margin:0 0 32px;font-size:14px;line-height:1.65;color:#c6c6be;max-width:52ch}
+.qa code{font-family:'IBM Plex Mono',monospace;color:#e6e6de}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px 0 40px;border-top:1.5px solid #3a3a36;font-size:13px;color:#8e8e86}
 [hidden]{display:none!important}
 @media (max-width:760px){
@@ -164,8 +186,9 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     <nav aria-label="Main"><a href="#how">How it works</a><a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">by brrrt</a><a class="cta" href="#request">Early access</a></nav>
   </header>
 
+  <main>
   <h1 id="top">Your agent finds every event that needs a sound. b.unit makes them.</h1>
-  <p class="lede">An MCP server for game studios. Connect it to the coding agent you already use; it reads your game, <b>we generate sound and music for each event in minutes</b>, your team keeps what fits, and the agent puts it in the build.</p>
+  <p class="lede">b.unit is an MCP server that makes AI sound effects and music for games. Connect it to the coding agent you already use; it reads your game, <b>we generate sound and music for each event in minutes</b>, your team keeps what fits, and the agent puts it in the build.</p>
   <div class="herocta"><a class="cta" href="#request">Early access</a><span>Works with Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT</span></div>
 
   <figure class="fig">
@@ -252,6 +275,18 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     </div>
   </section>
 
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="qa">
+      <div><h3>What is b.unit?</h3><p>b.unit is an MCP server that makes sound effects and music for games. Your coding agent reads the project and lists every event that should make a sound. b.unit makes several takes for each one, your team keeps the ones that fit, and the agent wires them into the build.</p></div>
+      <div><h3>Which game engines does it work with?</h3><p>Unity, Unreal, Godot, web games (Phaser, PixiJS, Three.js or plain HTML5), Roblox and GameMaker. Other stacks work too, as long as your agent can read the code.</p></div>
+      <div><h3>Which coding agents can use it?</h3><p>Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT. One command adds the server, and you sign in once in the browser. No API key goes in your project.</p></div>
+      <div><h3>What ends up in my project?</h3><p>Audio files your game already plays: short sound effects for gameplay moments, and loops for music and ambience, each called from the event it belongs to. In Unity they land in <code>Assets/Audio/b.unit/</code>.</p></div>
+      <div><h3>How do I get access?</h3><p>b.unit is in early access. Leave your details in the <a href="#request">request form</a> and we invite studios a few at a time.</p></div>
+    </div>
+  </section>
+  </main>
+
   <footer class="foot"><span>b.unit · <a href="mailto:info@bunit.ai">info@bunit.ai</a></span><span>by <a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">brrrt.audio</a></span></footer>
 </div>
 </div>
@@ -282,7 +317,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     list.forEach(function (m, i) {
       var r = document.createElement('div');
       r.className = isMusic ? 'mline mus' : 'mline';
-      if (!isMusic) { r.tabIndex = 0; r.setAttribute('role', 'button'); r.setAttribute('aria-label', 'Play ' + m[0] + ', ' + m[1]); }
+      if (!isMusic) { r.tabIndex = 0; r.setAttribute('role', 'button'); }   // named by its own text, so the name always matches what is shown
       r.style.animationDelay = (delay0 + i * 0.35).toFixed(2) + 's';
       var slot = isMusic ? '<button type="button" class="loop" aria-pressed="false" title="loop on/off">loop <span class="st">off</span></button>' : '<span class="note">' + m[1] + '</span>';
       var name = isMusic ? '<button type="button" class="k" aria-label="Play ' + m[0] + '">' + m[0] + '</button>' : '<span class="k">' + m[0] + '</span>';
