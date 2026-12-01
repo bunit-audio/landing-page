@@ -1,0 +1,18 @@
+# b.unit
+
+> b.unit is an MCP server that makes sound effects and music for games. A coding agent reads the game project and lists every event that should make a sound; b.unit makes several takes for each one, the team keeps the ones that fit in the b.unit console, and the agent wires them into the build. Made by brrrt, a game-audio studio (BRRRT, LDA, Portugal).
+
+- Engines: Unity, Unreal, Godot, web games (Phaser, PixiJS, Three.js, HTML5), Roblox, GameMaker; other stacks the agent can read.
+- Coding agents: Claude Code, Cursor, Codex, VS Code, Windsurf, ChatGPT. Remote MCP over HTTP at https://mcp.bunit.ai/mcp, signed in with OAuth in the browser; no API key.
+- Privacy: b.unit never sees the repository. The agent sends only the name of each event and what happens on screen.
+- Access: early access, by invitation. Request it at https://bunit.ai/#request or write to info@bunit.ai.
+
+## Docs
+
+- [Setup steps for AI coding agents](https://mcp.bunit.ai/setup.md): how an agent adds b.unit to itself, client by client
+- [b.unit](https://bunit.ai/): what it does, with real takes to play
+
+## Contact
+
+- [info@bunit.ai](mailto:info@bunit.ai)
+- [brrrt.audio](https://www.brrrt.audio/): the studio behind b.unit
