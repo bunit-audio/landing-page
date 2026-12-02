@@ -279,6 +279,7 @@ h1{margin:56px 0 24px;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-s
     <h2 id="faq-h">Questions</h2>
     <div class="qa">
       <div><h3>What is b.unit?</h3><p>b.unit is an MCP server that makes sound effects and music for games. Your coding agent reads the project and lists every event that should make a sound. b.unit makes several takes for each one, your team keeps the ones that fit, and the agent wires them into the build.</p></div>
+      <div><h3>Does my coding agent make the sounds?</h3><p>No. Your agent finds the events and puts the files in your project. The sounds come from b.unit&rsquo;s own audio models, built and tuned by brrrt&rsquo;s sound designers.</p></div>
       <div><h3>Which game engines does it work with?</h3><p>Unity, Unreal, Godot, web games (Phaser, PixiJS, Three.js or plain HTML5), Roblox and GameMaker. Other stacks work too, as long as your agent can read the code.</p></div>
       <div><h3>Which coding agents can use it?</h3><p>Claude Code, Cursor, Codex, VS Code, Windsurf and ChatGPT. One command adds the server, and you sign in once in the browser. No API key goes in your project.</p></div>
       <div><h3>What ends up in my project?</h3><p>Audio files your game already plays: short sound effects for gameplay moments, and loops for music and ambience, each called from the event it belongs to. In Unity they land in <code>Assets/Audio/b.unit/</code>.</p></div>
