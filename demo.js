@@ -28,6 +28,13 @@ class Demo extends Component {
     this.ct2 = [];
     window.bunitDemo = this;
   }
+  // A press that removes its own button names where focus goes next; it moves once the new markup is in.
+  moveFocus(sel) { this.focusTo = sel; }
+  componentDidUpdate() {
+    if (!this.focusTo) return;
+    var el = document.querySelector(this.focusTo); this.focusTo = null;
+    if (el) el.focus({ preventScroll: true });
+  }
   componentDidMount() {
     // The phone and desktop layouts differ in markup too, so a width change redraws.
     var self = this;
@@ -136,7 +143,7 @@ class Demo extends Component {
   }
   // The page's own links into the figure: open a tab, then bring the figure into view.
   go(n) {
-    this.openTab(n);
+    this.openTab(n); this.moveFocus('#demo [role=tab][aria-selected=true]');
     // The page's scroll-behavior decides smooth or instant (instant with reduced motion).
     var el = document.getElementById('demo');
     setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 40);
@@ -257,7 +264,7 @@ class Demo extends Component {
             } };
         }),
         canAdd: !st.ladd,
-        add: function () { self.setState({ ladd: 1 }); clearTimeout(self.lat); self.lat = setTimeout(function () { self.setState({ ladd: 2 }); }, 1800); }
+        add: function () { self.moveFocus('#demo .mix'); self.setState({ ladd: 1 }); clearTimeout(self.lat); self.lat = setTimeout(function () { self.setState({ ladd: 2 }); }, 1800); }
       };
     }
     var l1 = typing ? this.L1.slice(0, st.n1) : this.L1, li = ch === 'integ' ? this.LI.slice(0, st.nI) : this.LI;
@@ -271,8 +278,8 @@ class Demo extends Component {
       picking: past('pick'), lp: ch === 'pick' ? this.LP.slice(0, st.nP) : this.LP, caretP: ch === 'pick',
       saved: past('saving'), ls: ch === 'saving' ? this.LS.slice(0, st.nS) : this.LS,
       integ: past('integ'), li: li.slice(0, 22), li2: li.slice(22), caretI: ch === 'integ',
-      scan: function () { track('site.demo_scan', { choice: 'scan' }); self.startScan(false); },
-      notNow: function () { track('site.demo_scan', { choice: 'not_now' }); self.setState({ chat: 'notnow' }); self.say("you: not now. claude: ok. whenever you're ready."); }
+      scan: function () { track('site.demo_scan', { choice: 'scan' }); self.moveFocus('#demo .log'); self.startScan(false); },
+      notNow: function () { track('site.demo_scan', { choice: 'not_now' }); self.moveFocus('#demo .askbtn.yes'); self.setState({ chat: 'notnow' }); self.say("you: not now. claude: ok. whenever you're ready."); }
     };
     // A line still being typed is hidden from screen readers; `say` speaks it once it is whole.
     var hid = function (v) { return v ? 'true' : null; };
@@ -284,10 +291,10 @@ class Demo extends Component {
         : i === 1
           ? html`<span class="ti ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#b4a6f2" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="12" x2="12.0" y2="3.0"></line><line x1="12" y1="12" x2="16.9" y2="7.1"></line><line x1="12" y1="12" x2="21.5" y2="12.0"></line><line x1="12" y1="12" x2="17.3" y2="17.3"></line><line x1="12" y1="12" x2="12.0" y2="20.5"></line><line x1="12" y1="12" x2="7.1" y2="16.9"></line><line x1="12" y1="12" x2="3.0" y2="12.0"></line><line x1="12" y1="12" x2="6.3" y2="6.3"></line></svg></span>`
           : html`<span class="ti" aria-hidden="true">b</span>`;
-      return html`<button type="button" role="tab" class=${on ? 'tab on' : 'tab'} aria-selected=${on ? 'true' : 'false'} title=${label} onClick=${function () { self.openTab(n); }}>${icon}<span class="tl">${label}</span><span class="tx" aria-hidden="true">×</span></button>`;
+      return html`<button type="button" role="tab" id=${'dtab' + n} aria-controls="dpanel" tabindex=${on ? '0' : '-1'} class=${on ? 'tab on' : 'tab'} aria-selected=${on ? 'true' : 'false'} title=${label} onClick=${function () { self.openTab(n); }}>${icon}<span class="tl">${label}</span><span class="tx" aria-hidden="true">×</span></button>`;
     });
 
-    var game = function () { return html`<div class="arcade" role="tabpanel" aria-label="Turbo Pigeon start screen">
+    var game = function () { return html`<div class="arcade" id="dpanel" role="tabpanel" aria-labelledby=${'dtab' + st.tab} aria-label="Turbo Pigeon start screen">
       <svg class="stage" viewBox="0 0 1000 533" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: STAGE }}></svg>
       <img class="spr bob1 tank" src="tp/tp-tank.svg" alt="A pigeon in a helmet peeks out of the hatch of a chunky purple tank" />
       <img class="spr bob2 jeep" src="tp/tp-jeep.svg" alt="A pigeon in a helmet rides a jeep" />
@@ -295,7 +302,7 @@ class Demo extends Component {
         <div class="ttl"><span class="logo nrow" role="img" aria-label="Turbo Pigeon">${'TURBO PIGEON'.split('').map(function (ch, i) {
           return ch === ' ' ? html`<span class="nl-sp" aria-hidden="true"> </span>` : html`<span class=${'neon nl' + (i === 2 ? ' fl1' : i === 9 ? ' fl2' : '')} data-text=${ch} aria-hidden="true">${ch}</span>`;
         })}</span><span class="tag">our rooftops will never be the same</span></div>
-        <div class="mid"><button type="button" class="play" onClick=${function () { self.playSfx('start', './audio/snappy-coins.mp3'); self.openTab(2); }}>create sounds</button></div>
+        <div class="mid"><button type="button" class="play" onClick=${function () { self.playSfx('start', './audio/snappy-coins.mp3'); self.openTab(2); self.moveFocus('#demo [role=tab][aria-selected=true]'); }}>create sounds</button></div>
         <div class="low"><span>© 2026 b.unit - turbo pigeon build 1.0.4</span></div>
       </div>
     </div>`; };
@@ -310,8 +317,8 @@ class Demo extends Component {
       ${c.scanned && html`<div class="ln"><span class="who you">you</span><span class="dim">scan</span></div>
         ${c.scanning && html`<div class="ln"><span class="who">claude</span><span class="dim">scanning the project<span class="dots" aria-hidden="true"></span></span></div>`}`}`; };
 
-    var chat = function () { return html`<div class="chatpanel" role="tabpanel" aria-label="Agent session">
-      <div class="log" aria-label="Example agent session">
+    var chat = function () { return html`<div class="chatpanel" id="dpanel" role="tabpanel" aria-labelledby=${'dtab' + st.tab} aria-label="Agent session">
+      <div class="log" tabindex="-1" aria-label="Example agent session">
         ${intro()}
         ${c.found && html`<div class=${st.short ? 'ln pop' : 'ln'}><span class="who">claude</span><span>i found <b>41 events</b> in your game. would you like <span class="bu">b.unit</span> to generate takes for all events?</span></div>`}
         ${c.replied && html`<div class="ln pop" aria-hidden=${hid(c.caretR)}><span class="who you">you</span><span>${c.lr}${caret(c.caretR)}</span></div>`}
@@ -340,7 +347,7 @@ class Demo extends Component {
       </div>`;
     })}</div>
       <div class="clipwrap"><button type="button" class="clip" onClick=${w.copy}><span class="cliptx">${w.clipText}</span>${!st.wcopied && html`<span class="clipic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"></rect><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"></path></svg></span>`}<span class="clipn" aria-label=${w.changes + ' changes'}>${w.changes}</span></button></div>`; };
-    var layers = function () { return inAdv && html`<div class="lay"><div class="mix">
+    var layers = function () { return inAdv && html`<div class="lay"><div class="mix" tabindex="-1" aria-label="Layers">
       <div class="mixtop"><b>${L.baseName}</b><span class="ltag">layered</span><span class="lgrow"></span><span class="mixnow">all layers together · 0.80s</span></div>
       <div class="lruler"><span></span><div class="lrt"><span style="left: 0%">0s</span><span style="left: 25%">0.2s</span><span style="left: 50%">0.4s</span><span style="left: 75%">0.6s</span></div></div>
       ${L.lanes.map(function (ln) {
@@ -354,7 +361,7 @@ class Demo extends Component {
       ${L.canAdd && html`<div class="laddrow"><button type="button" class="addl" onClick=${L.add}>+ add a layer</button></div>`}
     </div></div>`; };
 
-    var web = function () { return html`<div class="con" role="tabpanel" aria-label="b.unit web interface">
+    var web = function () { return html`<div class="con" id="dpanel" role="tabpanel" aria-labelledby=${'dtab' + st.tab} aria-label="b.unit web interface">
       <aside class="con-side" aria-label="Events">
         <div class="con-sh"><span>events</span><span><b>30</b> / 41</span></div>
         ${w.groups.map(function (gr) {
@@ -370,7 +377,12 @@ class Demo extends Component {
     </div>`; };
 
     return html`<figure class="fig">
-        <div class="tabs" role="tablist" aria-label="Demo">${tabs}</div>
+        <div class="tabs" role="tablist" aria-label="Demo" onKeyDown=${function (e) {
+          var k = { ArrowLeft: st.tab - 1, ArrowRight: st.tab + 1, Home: 1, End: 3 }[e.key];
+          if (!k) return;
+          e.preventDefault(); k = (k + 2) % 3 + 1;
+          self.openTab(k); self.moveFocus('#dtab' + k);
+        }}>${tabs}</div>
         ${st.tab === 1 ? game() : st.tab === 2 ? chat() : web()}
       </figure>
       <p class="caption">${caps[st.tab]}</p>

@@ -51,6 +51,7 @@ function track(event, props) { try { if (window.posthog && posthog.__loaded) pos
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-mono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/ibm-plex-mono-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:#141414}
@@ -357,6 +358,7 @@ h1 .hl{color:#7660c8}
 /* ---- phone version (the "Mobile · Pixel 9" board, 412px wide) ---- */
 @media (max-width:560px){
 .sub{max-width:64ch}
+.evh .adv{padding:13px 0;margin:-13px 0}
 .chatpanel{min-height:600px}
 .qa.qcut{max-height:420px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .more{display:block;margin:4px 0 0;padding:0;min-height:44px;background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:#b4a6f2;cursor:pointer}
@@ -452,8 +454,8 @@ h1{margin-top:40px}
         <h2>Request access</h2>
         <p class="why">For now, we let studios in a few at a time. Please leave your details to join the queue.</p>
         <p class="err" role="alert" id="err" hidden></p>
-        <div class="pf"><label for="b-email">&gt; email</label><input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@studio.com"></div>
-        <div class="pf"><label for="b-studio">&gt; studio name</label><input id="b-studio" name="studio" autocomplete="organization" placeholder="your studio"></div>
+        <div class="pf"><label for="b-email">&gt; email</label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@studio.com"></div>
+        <div class="pf"><label for="b-studio">&gt; studio name</label><input id="b-studio" name="studio" autocomplete="organization" maxlength="120" placeholder="your studio"></div>
         <fieldset class="pf rad"><legend>&gt; platform</legend><div class="rdots"><label class="dot"><input type="radio" name="platform" value="console"><span>console</span></label><label class="dot"><input type="radio" name="platform" value="mobile"><span>mobile</span></label></div></fieldset>
         <div class="pf"><label for="b-genre">&gt; game</label><select id="b-genre" name="genre" required disabled><option value="">choose console or mobile first</option></select></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -509,7 +511,11 @@ h1{margin-top:40px}
   });
 
   var more = document.getElementById('faqMore');
-  more.addEventListener('click', function () { document.getElementById('qa').classList.remove('qcut'); more.hidden = true; });
+  more.addEventListener('click', function () {
+    var qa = document.getElementById('qa'); qa.classList.remove('qcut'); more.hidden = true;
+    // Focus lands on the first question the cut hid, so the next Tab carries on from there.
+    var next = qa.querySelectorAll('h3')[2]; next.setAttribute('tabindex', '-1'); next.focus({ preventScroll: true });
+  });
 
   // The setup line. Where the clipboard is blocked the line is selected, so ⌘C copies it.
   var copyBtn = document.getElementById('copy'), copyT = null;
