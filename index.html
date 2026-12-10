@@ -14,7 +14,7 @@
 <meta property="og:description" content="An AI generator for game sound effects and music, built as an MCP server. Your coding agent finds every event that needs a sound; your team keeps what fits.">
 <meta property="og:image" content="https://bunit.ai/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="b.unit: Your agent finds every event that needs a sound. b.unit makes them.">
+<meta property="og:image:alt" content="b.unit: Every moment in your game, with sound. Two pigeons battle across the rooftops in Turbo Pigeon, the b.unit demo game.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,8 +60,8 @@ a{color:#f4f4f2}a:hover{color:#c3b8f6}
 .pg ::selection{background:#7660c8;color:#fff}
 .pg *,.pg *::before,.pg *::after{box-sizing:border-box}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.tank{left:18.8%;top:55.1%;width:14%}
-.jeep{left:66.6%;top:55.8%;width:15.1%}
+.tank{left:14.5%;top:55.4%;width:19%}
+.jeep{left:63.8%;top:56.4%;width:20.5%}
 .more{display:none}
 #demo{min-height:200px}
 .bar nav a{white-space:nowrap}
@@ -114,11 +114,12 @@ h1 .hl{color:#7660c8}
 .tab.on .tx{color:#9c9c94}
 .arcade{position:relative;aspect-ratio:240 / 128;overflow:hidden;background:#141414}
 .stage{position:absolute;inset:0;width:100%;height:100%;display:block}
-.spr{position:absolute;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;user-select:none}
+.spr{position:absolute;height:auto;pointer-events:none;user-select:none}
 .bob1{animation:bob 1.1s steps(2) infinite}
 .bob2{animation:bob 0.9s steps(2) infinite .3s}
 @keyframes bob{50%{transform:translateY(-4%)}}
-.hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3.2% 3% 2.2%;text-align:center}
+.hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(22px,4.2vw,56px);padding:10.5% 3% 2.2%;text-align:center}
+.hud .low{position:absolute;left:0;right:0;bottom:3.2%}
 .ttl{display:flex;flex-direction:column;align-items:center;gap:6px}
 .neon{position:relative;isolation:isolate;margin:0;color:transparent;-webkit-text-stroke:3px #141414;filter:drop-shadow(0 0 6px rgba(118,96,200,.85))}
 .neon::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;color:transparent;-webkit-text-stroke:7px #b4a6f2}
@@ -132,7 +133,7 @@ h1 .hl{color:#7660c8}
 @media (prefers-reduced-motion:reduce){.nrow,.fl1,.fl2{animation:none}}
 .logo{font:700 clamp(30px,5.4vw,66px)/1 'IBM Plex Mono',monospace;letter-spacing:.06em;white-space:nowrap}
 .tag{font-size:clamp(11px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:#b4a6f2}
-.mid{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:-9%}
+.mid{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:0}
 @keyframes blink{50%{opacity:.15}}
 .play{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 44px;background:rgba(20,20,20,.55);color:#f4f4f2;border:2px solid #d9d1fa;box-shadow:0 0 10px rgba(180,166,242,.95),0 0 28px rgba(118,96,200,.8),inset 0 0 12px rgba(118,96,200,.5);font:400 clamp(16px,1.6vw,19px) 'IBM Plex Mono',monospace;cursor:pointer}
 .play:hover{background:#5c47a8;box-shadow:0 0 10px rgba(217,209,250,1),0 0 30px rgba(118,96,200,.9),inset 0 0 12px rgba(180,166,242,.5)}
@@ -203,7 +204,7 @@ h1 .hl{color:#7660c8}
 .lane.base .lclip{background:#2e2558;border-color:#b4a6f2}
 .lcn{font-size:10px;line-height:1.2;color:#c6c6be;white-space:nowrap;overflow:hidden}
 .lw{font-size:12px;line-height:1.2;color:#b4a6f2;white-space:nowrap;overflow:hidden}
-.lmaking{position:absolute;inset:0;display:flex;align-items:center;padding-left:10px;font-size:12px;color:#9c9c94;border:1px dashed #3a3a36}
+.lmaking{position:absolute;inset:0;display:flex;align-items:center;padding-left:10px;font-size:13px;color:#f4f4f2;background:#0d0d0c;border:1px solid #55554f}
 .laddrow{padding:14px 16px}
 .addl{padding:8px 14px;background:none;border:1.5px solid #3a3a36;color:#c6c6be;font:500 13px 'IBM Plex Mono',monospace;cursor:pointer}
 .addl:hover{border-color:#b4a6f2;color:#f4f4f2}
@@ -241,7 +242,7 @@ h1 .hl{color:#7660c8}
 @keyframes gen{to{width:100%}}
 .bu{color:#b4a6f2}
 .pf select:disabled{opacity:.55;cursor:not-allowed}
-.chatpanel{min-height:452px}
+.chatpanel{min-height:490px}
 @media (max-width:760px){.chatpanel{min-height:640px}}
 .mchk{flex:none;display:block}
 .bar nav .navl{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;color:#b0b0a8;cursor:pointer;white-space:nowrap}
@@ -251,7 +252,11 @@ h1 .hl{color:#7660c8}
 .inl2:hover{color:#b4a6f2}
 #demo,#request{scroll-margin-top:24px}
 .howlbl{scroll-margin-top:32px;margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b4a6f2;font-weight:700}
-.okrow{display:flex;justify-content:center;margin-top:24px}
+.okmid{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px;text-align:center}
+.sysmsg{color:#6c6c66;font-size:13px}
+.oksec{margin-top:24px}
+.prompt .oknote{margin:0;max-width:52ch;text-align:left;font-size:12px;line-height:1.6;color:#6c6c66;white-space:normal}
+.prompt .oknote .w{color:#f4f4f2}
 .okchk{display:block}
 .okc{stroke-dasharray:63;stroke-dashoffset:63;opacity:.55;animation:okdraw .5s ease-out .15s forwards}
 .okp{stroke-dasharray:16;stroke-dashoffset:16;animation:okdraw .3s ease-out .6s forwards}
@@ -369,7 +374,7 @@ h1 .hl{color:#7660c8}
 .stage ellipse{display:none}
 .tank{left:8%;top:60%;width:25%}
 .jeep{left:64%;top:61%;width:27%}
-.hud{padding:5% 4% 4%;justify-content:flex-start;gap:7%}
+.hud{padding:10% 4% 4%;justify-content:flex-start;gap:11%}
 .logo{font-size:30px}
 .tag{display:block;font-size:10px;letter-spacing:.16em}
 .ttl{gap:8px}
@@ -475,8 +480,9 @@ h1{margin-top:40px}
         </details>
       </form>
       <div class="prompt" role="status" id="sent" hidden>
-        <div class="ln"><span class="who b">b.unit</span><span>got it! we’ll review your request and email you an invite link.</span></div>
-        <div class="okrow"><svg class="okchk" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b4a6f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Request sent"><circle class="okc" cx="12" cy="12" r="10"></circle><path class="okp" d="M7.5 12.5l3 3 6-6.5"></path></svg></div>
+        <div class="ln"><span class="who b">b.unit</span><span>got it! we will review your request and get back to you shortly with an invite.</span></div>
+        <div class="okmid"><span class="sysmsg">a confirmation email has been sent!</span><svg class="okchk" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b4a6f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Request sent"><circle class="okc" cx="12" cy="12" r="10"></circle><path class="okp" d="M7.5 12.5l3 3 6-6.5"></path></svg></div>
+        <div class="ln oksec"><span class="who"></span><p class="oknote">*b.unit is invite-only for now. We will review your request and get back to you with an <span class="w">invite link</span>, sent from the same email address as your confirmation.</p></div>
       </div>
     </div>
   </section>
@@ -497,7 +503,7 @@ h1{margin-top:40px}
   </section>
   </main>
 
-  <footer class="foot"><span>b.unit · <a href="mailto:info@bunit.ai">info@bunit.ai</a></span><span>by <a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">brrrt.audio</a></span></footer>
+  <footer class="foot"><span>b.unit</span><span>by <a class="brrrt" href="https://www.brrrt.audio/" target="_blank" rel="noopener">brrrt.audio</a></span></footer>
 </div>
 </div>
 <script type="module" src="/demo.js"></script>

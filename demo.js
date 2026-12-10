@@ -21,10 +21,12 @@ class Demo extends Component {
     this.LP = 'i pick take 2';
     this.LS = 'got it, saved your selection. would you like to go over more events, or go straight to integration and hear it during gameplay?';
     this.LI = 'integrate and play in unity';
+    this.LD = 'done. go to your game window. the new sounds are already there';
+    this.LW = 'add a whoosh';
     this.LR = "no, let's just work on the coin rewards. generate 3 takes and show them to me";
     this.LA = ['found ', 'coin_reward_screen', ', generating 3 takes', '  ·  about 1 minute'];
     this.FOUND = 'i found 41 events in your game. would you like b.unit to generate takes for all events?';
-    this.state = { sfxOn: {}, tab: 1, chat: 'ask', intro: 'todo', short: false, say: '', n1: 0, n2: 0, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, wfav: {}, warch: {}, wsel: { 1: true }, wfold: { mechanics: true }, wplay: -1, wcopied: false, adv: false, layBase: -1, lpos: {}, ladd: 0 };
+    this.state = { sfxOn: {}, tab: 1, chat: 'ask', intro: 'todo', short: false, say: '', n1: 0, n2: 0, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, nD: 0, wfav: {}, warch: {}, wsel: { 1: true }, wfold: { mechanics: true }, wplay: -1, wcopied: false, adv: false, layBase: -1, lpos: {}, ladd: 0 };
     this.ct2 = [];
     window.bunitDemo = this;
   }
@@ -100,9 +102,9 @@ class Demo extends Component {
     this.ct2.forEach(clearTimeout); this.ct2 = [];
     var at = function (fn, ms) { self.ct2.push(setTimeout(fn, ms)); };
     var found = function () { self.setState({ chat: 'found' }); self.say('claude: ' + self.FOUND); };
-    if (short) { this.setState({ short: true, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0 }); found(); }
+    if (short) { this.setState({ short: true, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, nD: 0 }); found(); }
     else {
-      this.setState({ chat: 'scanning', nR: 0, nA: 0, nP: 0, nS: 0, nI: 0 });
+      this.setState({ chat: 'scanning', nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, nD: 0 });
       this.say('claude: scanning the project');
       at(found, 1200);
     }
@@ -129,7 +131,13 @@ class Demo extends Component {
                       self.say('claude: ' + self.LS);
                       at(function () {
                         self.setState({ chat: 'integ' });
-                        self.type('nI', self.LI, 'human', function () { self.setState({ chat: 'end' }); self.say('you: ' + self.LI); });
+                        self.type('nI', self.LI, 'human', function () {
+                          self.say('you: ' + self.LI);
+                          at(function () {
+                            self.setState({ chat: 'finishing', nD: 0 });
+                            self.type('nD', self.LD, 'stream', function () { self.setState({ chat: 'end' }); self.say('claude: ' + self.LD); });
+                          }, 650);
+                        });
                       }, 700);
                     });
                   }, 350);
@@ -175,7 +183,7 @@ class Demo extends Component {
   render(_, st) {
     var self = this, sh = phone();
     var sfx = TAKES.map(function (m, i) {
-      var kept = i === 1 && ['picked', 'saving', 'integ', 'end'].indexOf(st.chat) >= 0;
+      var kept = i === 1 && ['picked', 'saving', 'integ', 'finishing', 'end'].indexOf(st.chat) >= 0;
       return { key: m[0], note: kept ? 'selected' : 'coin_reward_scr…', bars: ['▃▅▇▆▆▅▄▃▃▂', '▂▄▆▇▆▅▄▃▂▂', '▇▆▅▄▃▃▂▂▁▁'][i],
         cls: (st.sfxOn[m[0]] ? 'mline sfx on' : 'mline sfx') + (kept ? ' kept' : ''),
         play: function () { self.playSfx(m[0], m[1], m[0]); } };
@@ -184,7 +192,7 @@ class Demo extends Component {
     var caps = { 1: 'All sounds were generated with AI using the b.unit system.',
       2: st.short ? 'Play the takes. Every sound here is a real b.unit take.' : 'Choose scan, then play the takes. Every sound here is a real b.unit take.',
       3: 'All takes above were generated with b.unit.' };
-    var ch = st.chat, order = ['ask', 'notnow', 'scanning', 'found', 'replying', 'answering', 'generating', 'ready', 'pick', 'picked', 'saving', 'integ', 'end'], past = function (k) { return order.indexOf(ch) >= order.indexOf(k); };
+    var ch = st.chat, order = ['ask', 'notnow', 'scanning', 'found', 'replying', 'answering', 'generating', 'ready', 'pick', 'picked', 'saving', 'integ', 'finishing', 'end'], past = function (k) { return order.indexOf(ch) >= order.indexOf(k); };
     var typing = st.intro === 'typing', fresh = typing || st.intro === 'done';
     // The part of piece i of a line typed in pieces, when n characters of the whole are out.
     var part = function (pieces, n, i) { return pieces[i].slice(0, Math.max(0, n - pieces.slice(0, i).join('').length)); };
@@ -241,17 +249,17 @@ class Demo extends Component {
     if (base >= 0) {
       var other = function (k) { return wtakes[(base + k) % wtakes.length][2]; };
       var lanesDef = [
-        { name: 'base', isBase: true, wave: wtakes[base][2], left: 0, width: 100 },
+        { name: 'base', isBase: true, wave: (function (w) { return (w + w.split('').reverse().join('') + w).slice(0, 64); })(wtakes[base][2]), left: 0, width: 75 },
         { name: 'sparkle', wave: other(1).slice(0, 14), left: 42, width: sh ? 34 : 22 },
         { name: 'coin drop', wave: other(2).slice(0, 11), left: 0, width: sh ? 30 : 18 }
       ];
-      if (st.ladd) lanesDef.push({ name: 'whoosh', wave: other(1).slice(8, 18), left: 20, width: sh ? 30 : 20, making: st.ladd === 1 });
+      if (st.ladd) lanesDef.push({ name: st.ladd === 1 ? 'new layer' : 'whoosh', wave: other(1).slice(8, 18), left: 20, width: sh ? 30 : 20, making: st.ladd === 1 });
       L = {
         baseName: 'take ' + (base + 1),
         lanes: lanesDef.map(function (d, i) {
           // A clip dragged at one width keeps inside its lane at the other.
           var n = i + 1, left = Math.min(100 - d.width, st.lpos[n] != null ? st.lpos[n] : d.left);
-          return { num: n, name: d.name, making: !!d.making, wave: d.wave,
+          return { num: n, name: d.name, making: !!d.making, wave: d.wave, typed: self.LW.slice(0, st.lty || 0),
             cls: 'lane' + (d.isBase ? ' base' : ''),
             clipStyle: 'left: ' + left + '%; width: ' + d.width + '%',
             down: function (e) {
@@ -265,7 +273,11 @@ class Demo extends Component {
             } };
         }),
         canAdd: !st.ladd,
-        add: function () { self.moveFocus('#demo .mix'); self.setState({ ladd: 1 }); clearTimeout(self.lat); self.lat = setTimeout(function () { self.setState({ ladd: 2 }); }, 1800); }
+        add: function () {
+          self.moveFocus('#demo .mix'); clearTimeout(self.lat); self.setState({ ladd: 1, lty: 0 });
+          var k = function () { var n2 = (self.state.lty || 0) + 1; self.setState({ lty: n2 }); if (n2 < self.LW.length) self.lat = setTimeout(k, 55 + Math.random() * 90 + (self.LW[n2 - 1] === ' ' ? 120 : 0)); else self.lat = setTimeout(function () { self.setState({ ladd: 2 }); }, 700); };
+          self.lat = setTimeout(k, 350);
+        }
       };
     }
     var l1 = typing ? this.L1.slice(0, st.n1) : this.L1, li = ch === 'integ' ? this.LI.slice(0, st.nI) : this.LI;
@@ -279,6 +291,7 @@ class Demo extends Component {
       picking: past('pick'), lp: ch === 'pick' ? this.LP.slice(0, st.nP) : this.LP, caretP: ch === 'pick',
       saved: past('saving'), ls: ch === 'saving' ? this.LS.slice(0, st.nS) : this.LS,
       integ: past('integ'), li: li.slice(0, 22), li2: li.slice(22), caretI: ch === 'integ',
+      fin: past('finishing'), ld: ch === 'finishing' ? this.LD.slice(0, st.nD) : this.LD,
       scan: function () { track('site.demo_scan', { choice: 'scan' }); self.moveFocus('#demo .log'); self.startScan(false); },
       notNow: function () { track('site.demo_scan', { choice: 'not_now' }); self.moveFocus('#demo .askbtn.yes'); self.setState({ chat: 'notnow' }); self.say("you: not now. claude: ok. whenever you're ready."); }
     };
@@ -329,7 +342,8 @@ class Demo extends Component {
           ${sfx.map(function (m) { return html`<button type="button" class=${m.cls} onClick=${m.play}><span class="who b"></span><span class="k">${m.key}</span><span class="slot"><span class="note">${m.note}</span></span><span class="bars" aria-hidden="true">${m.bars}</span></button>`; })}
           ${c.picking && html`<div class="ln pop" aria-hidden=${hid(c.caretP)}><span class="who you">you</span><span>${c.lp}${caret(c.caretP)}</span></div>`}
           ${c.saved && html`<div class="ln pop" aria-hidden=${hid(ch === 'saving')}><span class="who">claude</span><span>${c.ls}</span></div>`}
-          ${c.integ && html`<div class="ln pop" aria-hidden=${hid(c.caretI)}><span class="who you">you</span><span>${c.li}<b>${c.li2}</b>${caret(c.caretI)}</span></div>`}`}
+          ${c.integ && html`<div class="ln pop" aria-hidden=${hid(c.caretI)}><span class="who you">you</span><span>${c.li}<b>${c.li2}</b>${caret(c.caretI)}</span></div>`}
+          ${c.fin && html`<div class="ln pop" aria-hidden=${hid(ch === 'finishing')}><span class="who">claude</span><span>${c.ld}</span></div>`}`}
       </div>
     </div>`; };
 
@@ -355,7 +369,7 @@ class Demo extends Component {
         return html`<div class=${ln.cls}>
           <div class="lh"><span class="lnum">${ln.num}</span><b>${ln.name}</b></div>
           <div class="lt">${ln.making
-            ? html`<span class="lmaking">making 3 takes<span class="dots" aria-hidden="true"></span></span>`
+            ? html`<span class="lmaking">${ln.typed}<span class="caret" aria-hidden="true"></span></span>`
             : html`<div class="lclip" style=${ln.clipStyle} onPointerDown=${ln.down} title="drag to move"><span class="lcn">${ln.name}</span><span class="lw">${ln.wave}</span></div>`}</div>
         </div>`;
       })}
