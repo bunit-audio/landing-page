@@ -145,7 +145,8 @@ class Demo extends Component {
   go(n) {
     this.openTab(n); this.moveFocus('#demo [role=tab][aria-selected=true]');
     // The page's scroll-behavior decides smooth or instant (instant with reduced motion).
-    var el = document.getElementById('demo');
+    // It lands on the "how it works" label above the figure, with room above it.
+    var el = document.querySelector('.howlbl') || document.getElementById('demo');
     setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 40);
   }
   // Copy that also works where the Clipboard API is blocked: falls back to a hidden textarea.
