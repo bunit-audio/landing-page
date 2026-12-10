@@ -21,7 +21,7 @@ class Demo extends Component {
     this.LP = 'i pick take 2';
     this.LS = 'got it, saved your selection. would you like to go over more events, or go straight to integration and hear it during gameplay?';
     this.LI = 'integrate and play in unity';
-    this.LD = 'done. go to your game window. the new sounds are already there';
+    this.LD = 'done. play your game - your new sounds are already there';
     this.LW = 'add a whoosh';
     this.LR = "no, let's just work on the coin rewards. generate 3 takes and show them to me";
     this.LA = ['found ', 'coin_reward_screen', ', generating 3 takes', '  ·  about 1 minute'];
