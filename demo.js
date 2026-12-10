@@ -302,7 +302,7 @@ class Demo extends Component {
         <div class="ttl"><span class="logo nrow" role="img" aria-label="Turbo Pigeon">${'TURBO PIGEON'.split('').map(function (ch, i) {
           return ch === ' ' ? html`<span class="nl-sp" aria-hidden="true"> </span>` : html`<span class=${'neon nl' + (i === 2 ? ' fl1' : i === 9 ? ' fl2' : '')} data-text=${ch} aria-hidden="true">${ch}</span>`;
         })}</span><span class="tag">our rooftops will never be the same</span></div>
-        <div class="mid"><button type="button" class="play" onClick=${function () { self.playSfx('start', './audio/snappy-coins.mp3'); self.openTab(2); self.moveFocus('#demo [role=tab][aria-selected=true]'); }}>create sounds</button></div>
+        <div class="mid"><button type="button" class="play" onClick=${function () { self.openTab(2); self.moveFocus('#demo [role=tab][aria-selected=true]'); }}>create sounds</button></div>
         <div class="low"><span>© 2026 b.unit - turbo pigeon build 1.0.4</span></div>
       </div>
     </div>`; };
