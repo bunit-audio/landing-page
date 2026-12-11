@@ -471,7 +471,7 @@ h1{margin-top:40px}
             <p><b>What:</b> the email, studio name, platform (console or mobile) and kind of game you send here.</p>
             <p><b>Why:</b> to review your request, decide when to invite you, and email you about it. Nothing else: no newsletters, no selling or sharing for marketing.</p>
             <p><b>Basis:</b> your request (steps before a possible agreement) and our legitimate interest in replying to it.</p>
-            <p><b>Where it goes:</b> it is kept in b.unit’s own database, and a copy is emailed to our inbox by FormSubmit (formsubmit.co), which processes it only to deliver it. We may also send you one email to confirm we received it, sent through our Google Workspace mail.</p>
+            <p><b>Where it goes:</b> it is kept in b.unit’s own database, and a copy is emailed to our team inbox through our Google Workspace mail. We may also send you one email, the same way, to confirm we received it.</p>
             <p><b>Visits:</b> we count page visits and which sounds are played with PostHog (EU servers), with no cookies and nothing stored on your device.</p>
             <p><b>How long:</b> until we’ve answered your request, and at most 12 months unless you become a customer.</p>
             <p><b>Your rights:</b> ask to see, correct or delete your data at any time by replying to any email from us or by writing to info@bunit.ai. You can also complain to the Portuguese data protection authority (CNPD).</p>
@@ -480,8 +480,8 @@ h1{margin-top:40px}
       </form>
       <div class="prompt" role="status" id="sent" hidden>
         <div class="ln"><span class="who b">b.unit</span><span>got it! we will review your request and get back to you shortly with an invite.</span></div>
-        <div class="okmid"><span class="sysmsg">a confirmation email has been sent!</span><svg class="okchk" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b4a6f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Request sent"><circle class="okc" cx="12" cy="12" r="10"></circle><path class="okp" d="M7.5 12.5l3 3 6-6.5"></path></svg></div>
-        <div class="ln oksec"><span class="who"></span><p class="oknote">*b.unit is invite-only for now. We will review your request and get back to you with an <span class="w">invite link</span>, sent from the same email address as your confirmation.</p></div>
+        <div class="okmid"><span class="sysmsg">request received!</span><svg class="okchk" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b4a6f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Request sent"><circle class="okc" cx="12" cy="12" r="10"></circle><path class="okp" d="M7.5 12.5l3 3 6-6.5"></path></svg></div>
+        <div class="ln oksec"><span class="who"></span><p class="oknote">*b.unit is invite-only for now. We will review your request and get back to you with an <span class="w">invite link</span>, sent from info@bunit.ai.</p></div>
       </div>
     </div>
   </section>
@@ -549,32 +549,25 @@ h1{margin-top:40px}
     });
   });
 
-  var LIST = 'https://app.bunit.ai/api/waiting-list';     // b.unit's own list of requests
-  var MAIL = 'https://formsubmit.co/ajax/info@bunit.ai';  // the email alert to the team
-  function send(url, data, ok) {
-    var ctl = window.AbortController ? new AbortController() : null, to = ctl && setTimeout(function () { ctl.abort(); }, 15000);
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (to) clearTimeout(to); return r.json().then(function (j) { if (!ok(r, j)) throw new Error('failed'); return j; }); });
-  }
+  var LIST = 'https://app.bunit.ai/api/waiting-list';  // b.unit's own list; it also emails the team
+  var BAD_EMAIL = 'a working email, please';
   function post(data) {
-    var mailed = send(MAIL, Object.assign({ _subject: 'Invite Request b.unit', _template: 'table', _captcha: 'false' }, data),
-      function (r, j) { return !(j && (j.success === false || j.success === 'false')); });
-    mailed.catch(function () {});                         // the alert failing alone is not the visitor's problem
-    // Saved in the list, or at least emailed: either way the request is ours.
-    return send(LIST, data, function (r) { return r.ok; }).catch(function () { return mailed; });
+    var ctl = window.AbortController ? new AbortController() : null, to = ctl && setTimeout(function () { ctl.abort(); }, 15000);
+    return fetch(LIST, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (to) clearTimeout(to); if (!r.ok) throw new Error(r.status === 422 ? BAD_EMAIL : 'failed'); });
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements; if (f.website.value) return;
     var platform = (form.querySelector('input[name=platform]:checked') || {}).value;
-    var miss = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? 'a working email, please'
+    var miss = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? BAD_EMAIL
       : !f.studio.value.trim() ? 'add your studio name' : !platform ? 'choose console or mobile' : !genre.value ? 'pick what kind of game' : '';
     if (miss) { err.textContent = miss; err.hidden = false; return; }
     err.hidden = true; gob.disabled = true; gob.firstChild.textContent = 'sending…';
     last = { email: f.email.value.trim(), studio: f.studio.value.trim(), platform: platform, game: genre.value };
     post(last)
       .then(function () { form.hidden = true; document.getElementById('sent').hidden = false; track('site.request_sent', { platform: last.platform, game: last.game }); })
-      .catch(function () { track('site.request_failed'); err.textContent = 'couldn’t send. try again in a moment.'; err.hidden = false; gob.disabled = false; gob.firstChild.textContent = 'early access'; });
+      .catch(function (e) { track('site.request_failed'); err.textContent = e.message === BAD_EMAIL ? BAD_EMAIL : 'couldn’t send. try again in a moment.'; err.hidden = false; gob.disabled = false; gob.firstChild.textContent = 'early access'; });
   });
 })();
 </script>
