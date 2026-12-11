@@ -11,6 +11,7 @@ const calm = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const STAGE = '<defs><linearGradient id="tpFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141414" stop-opacity="1"></stop><stop offset="0.35" stop-color="#141414" stop-opacity="0"></stop></linearGradient></defs><rect width="1000" height="533" fill="#141414"></rect><rect x="90" y="46" width="70" height="150" fill="#1f1938" opacity="0.55"></rect><line x1="90.0" y1="46.0" x2="90.0" y2="196.0" stroke="#4a3891" stroke-width="1" opacity="0.55"></line><rect x="300" y="76" width="46" height="120" fill="#1f1938" opacity="0.4"></rect><line x1="300.0" y1="76.0" x2="300.0" y2="196.0" stroke="#4a3891" stroke-width="1" opacity="0.4"></line><rect x="640" y="26" width="54" height="170" fill="#1f1938" opacity="0.5"></rect><line x1="640.0" y1="26.0" x2="640.0" y2="196.0" stroke="#4a3891" stroke-width="1" opacity="0.5"></line><rect x="840" y="66" width="80" height="130" fill="#1f1938" opacity="0.45"></rect><line x1="840.0" y1="66.0" x2="840.0" y2="196.0" stroke="#4a3891" stroke-width="1" opacity="0.45"></line><g><line x1="0.0" y1="473.6" x2="1000.0" y2="473.6" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="423.6" x2="1000.0" y2="423.6" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="382.5" x2="1000.0" y2="382.5" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="348.9" x2="1000.0" y2="348.9" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="321.3" x2="1000.0" y2="321.3" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="298.7" x2="1000.0" y2="298.7" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="280.2" x2="1000.0" y2="280.2" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="265.0" x2="1000.0" y2="265.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="252.6" x2="1000.0" y2="252.6" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="242.4" x2="1000.0" y2="242.4" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="234.0" x2="1000.0" y2="234.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="227.2" x2="1000.0" y2="227.2" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="221.5" x2="1000.0" y2="221.5" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="216.9" x2="1000.0" y2="216.9" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="213.2" x2="1000.0" y2="213.2" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="210.1" x2="1000.0" y2="210.1" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="207.5" x2="1000.0" y2="207.5" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="205.4" x2="1000.0" y2="205.4" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="203.7" x2="1000.0" y2="203.7" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="0.0" y1="202.3" x2="1000.0" y2="202.3" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="466.4" y1="198.0" x2="-1180.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="467.8" y1="198.0" x2="-1110.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="469.2" y1="198.0" x2="-1040.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="470.6" y1="198.0" x2="-970.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="472.0" y1="198.0" x2="-900.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="473.4" y1="198.0" x2="-830.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="474.8" y1="198.0" x2="-760.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="476.2" y1="198.0" x2="-690.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="477.6" y1="198.0" x2="-620.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="479.0" y1="198.0" x2="-550.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="480.4" y1="198.0" x2="-480.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="481.8" y1="198.0" x2="-410.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="483.2" y1="198.0" x2="-340.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="484.6" y1="198.0" x2="-270.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="486.0" y1="198.0" x2="-200.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="487.4" y1="198.0" x2="-130.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="488.8" y1="198.0" x2="-60.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="490.2" y1="198.0" x2="10.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="491.6" y1="198.0" x2="80.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="493.0" y1="198.0" x2="150.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="494.4" y1="198.0" x2="220.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="495.8" y1="198.0" x2="290.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="497.2" y1="198.0" x2="360.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="498.6" y1="198.0" x2="430.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="500.0" y1="198.0" x2="500.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="501.4" y1="198.0" x2="570.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="502.8" y1="198.0" x2="640.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="504.2" y1="198.0" x2="710.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="505.6" y1="198.0" x2="780.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="507.0" y1="198.0" x2="850.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="508.4" y1="198.0" x2="920.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="509.8" y1="198.0" x2="990.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="511.2" y1="198.0" x2="1060.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="512.6" y1="198.0" x2="1130.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="514.0" y1="198.0" x2="1200.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="515.4" y1="198.0" x2="1270.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="516.8" y1="198.0" x2="1340.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="518.2" y1="198.0" x2="1410.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="519.6" y1="198.0" x2="1480.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="521.0" y1="198.0" x2="1550.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="522.4" y1="198.0" x2="1620.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="523.8" y1="198.0" x2="1690.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="525.2" y1="198.0" x2="1760.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="526.6" y1="198.0" x2="1830.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="528.0" y1="198.0" x2="1900.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="529.4" y1="198.0" x2="1970.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="530.8" y1="198.0" x2="2040.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="532.2" y1="198.0" x2="2110.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line><line x1="533.6" y1="198.0" x2="2180.0" y2="533.0" stroke="#3b2d78" stroke-width="1.4" opacity="1"></line></g><rect x="0" y="196" width="1000" height="337" fill="url(#tpFade)"></rect><line x1="0.0" y1="196.0" x2="1000.0" y2="196.0" stroke="#5c47a8" stroke-width="1.5" opacity="0.9"></line><line x1="140.0" y1="0.0" x2="230.0" y2="470.0" stroke="#7660c8" stroke-width="1.6" opacity="0.35"></line><line x1="300.0" y1="0.0" x2="190.0" y2="470.0" stroke="#7660c8" stroke-width="1.6" opacity="0.35"></line><line x1="760.0" y1="0.0" x2="690.0" y2="470.0" stroke="#7660c8" stroke-width="1.6" opacity="0.35"></line><line x1="930.0" y1="0.0" x2="1010.0" y2="470.0" stroke="#7660c8" stroke-width="1.6" opacity="0.35"></line><ellipse cx="258" cy="452" rx="62" ry="6" fill="#0d0d0c" opacity=".55"></ellipse><ellipse cx="742" cy="452" rx="64" ry="6" fill="#0d0d0c" opacity=".55"></ellipse>';
 
+const VOL = 0.8; // every sound on the page plays at 80%
 const TAKES = [['take 1', './audio/coins-of-fun.mp3'], ['take 2', './audio/coin-abundance.mp3'], ['take 3', './audio/snappy-coins.mp3']];
 
 class Demo extends Component {
@@ -26,7 +27,7 @@ class Demo extends Component {
     this.LR = "no, let's just work on the coin rewards. generate 3 takes and show them to me";
     this.LA = ['found ', 'coin_reward_screen', ', generating 3 takes', '  ·  about 1 minute'];
     this.FOUND = 'i found 41 events in your game. would you like b.unit to generate takes for all events?';
-    this.state = { sfxOn: {}, tab: 1, chat: 'ask', intro: 'todo', short: false, say: '', n1: 0, n2: 0, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, nD: 0, wfav: {}, warch: {}, wsel: { 1: true }, wfold: { mechanics: true }, wplay: -1, wcopied: false, adv: false, layBase: -1, lpos: {}, ladd: 0 };
+    this.state = { tab: 1, chat: 'ask', intro: 'todo', short: false, say: '', n1: 0, n2: 0, nR: 0, nA: 0, nP: 0, nS: 0, nI: 0, nD: 0, wfav: {}, warch: {}, wsel: { 1: true }, wfold: { mechanics: true }, wplay: -1, wcopied: false, adv: false, layBase: -1, lpos: {}, ladd: 0 };
     this.ct2 = [];
     window.bunitDemo = this;
   }
@@ -79,6 +80,7 @@ class Demo extends Component {
   // Tab 2 opens once with the typed intro (until the page is reloaded); later visits show it as it stands.
   // On a phone the conversation starts at "i found 41 events", to keep it short.
   openTab(n) {
+    if (n !== 3 && this.wa) { try { this.wa.pause(); } catch (e) {} this.wa = null; this.setState({ wplay: -1 }); }
     var self = this;
     if (n !== this.state.tab) track('site.demo_tab', { tab: ['game', 'chat', 'console'][n - 1] });
     this.setState({ tab: n });
@@ -171,26 +173,28 @@ class Demo extends Component {
       else fallback();
     } catch (e) { fallback(); }
   }
-  // Real b.unit takes, the same files the page has always played. One-shots overlap.
-  playSfx(key, src, name) {
-    var self = this, a = new Audio(src);
-    if (name) track('site.sound_played', { kind: 'sfx', name: name });
-    var on = Object.assign({}, this.state.sfxOn); on[key] = (on[key] || 0) + 1; this.setState({ sfxOn: on });
-    var off = function () { var o = Object.assign({}, self.state.sfxOn); o[key] = Math.max(0, (o[key] || 1) - 1); self.setState({ sfxOn: o }); };
-    a.onended = off; a.onerror = off;
-    var pr = a.play(); if (pr && pr.catch) pr.catch(off);
+  // Web tab: one take at a time; the button is pause while it plays
+  playTake(i) {
+    var self = this;
+    if (this.wa) { try { this.wa.pause(); } catch (e) {} this.wa = null; }
+    if (this.state.wplay === i) { this.setState({ wplay: -1 }); return; }
+    var a = new Audio(TAKES[i][1]); a.volume = VOL; this.wa = a;
+    track('site.sound_played', { kind: 'sfx', name: TAKES[i][0] });
+    var done = function () { if (self.wa === a) { self.wa = null; self.setState({ wplay: -1 }); } };
+    a.onended = done; a.onerror = done;
+    this.setState({ wplay: i });
+    var pr = a.play(); if (pr && pr.catch) pr.catch(done);
   }
   render(_, st) {
     var self = this, sh = phone();
     var sfx = TAKES.map(function (m, i) {
       var kept = i === 1 && ['picked', 'saving', 'integ', 'finishing', 'end'].indexOf(st.chat) >= 0;
       return { key: m[0], note: kept ? 'selected' : 'coin_reward_scr…', bars: ['▃▅▇▆▆▅▄▃▃▂', '▂▄▆▇▆▅▄▃▂▂', '▇▆▅▄▃▃▂▂▁▁'][i],
-        cls: (st.sfxOn[m[0]] ? 'mline sfx on' : 'mline sfx') + (kept ? ' kept' : ''),
-        play: function () { self.playSfx(m[0], m[1], m[0]); } };
+        cls: 'mline sfx' + (kept ? ' kept' : '') };
     });
     var labels = ['my game', 'my claude', 'app.bunit.ai/title/turbo-pigeon'];
     var caps = { 1: 'All sounds were generated with AI using the b.unit system.',
-      2: st.short ? 'Play the takes. Every sound here is a real b.unit take.' : 'Choose scan, then play the takes. Every sound here is a real b.unit take.',
+      2: st.short ? 'A sample session with b.unit.' : 'Choose scan to watch a sample session with b.unit.',
       3: 'All takes above were generated with b.unit.' };
     var ch = st.chat, order = ['ask', 'notnow', 'scanning', 'found', 'replying', 'answering', 'generating', 'ready', 'pick', 'picked', 'saving', 'integ', 'finishing', 'end'], past = function (k) { return order.indexOf(ch) >= order.indexOf(k); };
     var typing = st.intro === 'typing', fresh = typing || st.intro === 'done';
@@ -223,8 +227,8 @@ class Demo extends Component {
         var fav = !!st.wfav[i], gone = !!st.warch[i], sel = !!st.wsel[i];
         return { dur: t[0], name: t[1], wave: t[2], sel: sel,
           cls: 'trow' + (sel ? ' sel' : '') + (gone ? ' gone' : '') + (st.wplay === i ? ' on' : ''),
-          selPressed: sel ? 'true' : 'false', selText: nSel > 1 ? 'variation' : 'selected', selLabel: (sel ? 'Deselect ' : 'Select ') + t[1], playLabel: 'Play ' + t[1], heartFill: fav ? 'currentColor' : 'none', favPressed: fav ? 'true' : 'false',
-          play: function () { self.playSfx('w' + i, TAKES[i][1], TAKES[i][0]); self.setState({ wplay: i }); clearTimeout(self.wpt); self.wpt = setTimeout(function () { self.setState({ wplay: -1 }); }, 900); },
+          selPressed: sel ? 'true' : 'false', selText: nSel > 1 ? 'variation' : 'selected', selLabel: (sel ? 'Deselect ' : 'Select ') + t[1], playing: st.wplay === i, playLabel: (st.wplay === i ? 'Pause ' : 'Play ') + t[1], heartFill: fav ? 'currentColor' : 'none', favPressed: fav ? 'true' : 'false',
+          play: function () { self.playTake(i); },
           fav: function () { var f = Object.assign({}, st.wfav); f[i] = !f[i]; self.setState({ wfav: f }); },
           pick: function () { var a = Object.assign({}, st.warch), w2 = Object.assign({}, st.wsel); a[i] = false; w2[i] = !w2[i]; self.setState({ wsel: w2, warch: a, wcopied: false }); },
           arch: function () { var a = Object.assign({}, st.warch), w2 = Object.assign({}, st.wsel); a[i] = !a[i]; var touched = a[i] && !!st.wsel[i]; if (a[i]) w2[i] = false; self.setState({ warch: a, wsel: w2, wcopied: !!st.wcopied && !touched }); } };
@@ -339,7 +343,7 @@ class Demo extends Component {
         ${c.answered && html`<div class="ln pop" aria-hidden=${hid(ch === 'answering')}><span class="who">claude</span><span>${cut(0)}<b>${cut(1)}</b>${cut(2)}<span class="dim">${cut(3)}</span></span></div>`}
         ${c.generating && html`<div class="ln"><span class="who"></span><span class="genbar" aria-hidden="true"><i></i></span></div>`}
         ${c.ready && html`<div class="ln"><span class="who">claude</span><span>ready, here they are</span></div>
-          ${sfx.map(function (m) { return html`<button type="button" class=${m.cls} onClick=${m.play}><span class="who b"></span><span class="k">${m.key}</span><span class="slot"><span class="note">${m.note}</span></span><span class="bars" aria-hidden="true">${m.bars}</span></button>`; })}
+          ${sfx.map(function (m) { return html`<div class=${m.cls}><span class="who b"></span><span class="k">${m.key}</span><span class="slot"><span class="note">${m.note}</span></span><span class="bars" aria-hidden="true">${m.bars}</span></div>`; })}
           ${c.picking && html`<div class="ln pop" aria-hidden=${hid(c.caretP)}><span class="who you">you</span><span>${c.lp}${caret(c.caretP)}</span></div>`}
           ${c.saved && html`<div class="ln pop" aria-hidden=${hid(ch === 'saving')}><span class="who">claude</span><span>${c.ls}</span></div>`}
           ${c.integ && html`<div class="ln pop" aria-hidden=${hid(c.caretI)}><span class="who you">you</span><span>${c.li}<b>${c.li2}</b>${caret(c.caretI)}</span></div>`}
@@ -354,7 +358,9 @@ class Demo extends Component {
       : html`<div class="evh"><b>Coin reward screen</b><span>${desc}</span><span class="evtag">coin_reward_screen</span>${adv}</div>`;
     var takes = function () { return html`<div class="takes">${w.takes.map(function (k) {
       return html`<div class=${k.cls}>
-        <button type="button" class="tplay" onClick=${k.play} aria-label=${k.playLabel}><svg viewBox="0 0 14 16" width="12" height="14" aria-hidden="true"><path d="M2 1 L13 8 L2 15 Z" fill="currentColor"></path></svg></button>
+        <button type="button" class="tplay" onClick=${k.play} aria-label=${k.playLabel}>${k.playing
+          ? html`<svg viewBox="0 0 14 16" width="12" height="14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="13" rx="1" fill="currentColor"></rect><rect x="8.4" y="1.5" width="3.6" height="13" rx="1" fill="currentColor"></rect></svg>`
+          : html`<svg viewBox="0 0 14 16" width="12" height="14" aria-hidden="true"><path d="M2 1 L13 8 L2 15 Z" fill="currentColor"></path></svg>`}</button>
         <button type="button" class="tmain" onClick=${k.pick} aria-pressed=${k.selPressed} aria-label=${k.selLabel}><span class="tdur">${k.dur}</span><span class="tname">${k.name}</span><span class="twave" aria-hidden="true">${k.wave}</span>${k.sel && html`<span class="tsel">${k.selText}</span>`}</button>
         <span class="tacts"><button type="button" class="ticon" onClick=${k.fav} aria-pressed=${k.favPressed} aria-label=${'Favorite ' + k.name}><svg viewBox="0 0 24 24" width="20" height="20" fill=${k.heartFill} stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button><button type="button" class="ticon" onClick=${k.pick} aria-pressed=${k.selPressed} aria-label=${k.selLabel}>${k.sel
           ? html`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>`
