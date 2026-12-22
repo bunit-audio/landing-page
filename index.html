@@ -37,7 +37,9 @@
 function bunitAnalytics() {
   if (!/(^|\.)bunit\.ai$/.test(location.hostname) || !window.posthog) return;
   posthog.init('phc_qa2qVexw2Nkma5uxCzmgAsYUuN2DEgSW5Cua2oPvjpbC', {
-    api_host: 'https://eu.i.posthog.com', persistence: 'memory', person_profiles: 'identified_only',
+    // disable_conversations: PostHog Support keeps its own localStorage key even
+    // with persistence 'memory', and this page files no support tickets.
+    api_host: 'https://eu.i.posthog.com', persistence: 'memory', disable_conversations: true, person_profiles: 'identified_only',
     autocapture: false, disable_session_recording: true, capture_pageview: true
   });
 }
