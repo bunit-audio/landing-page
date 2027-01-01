@@ -1,19 +1,22 @@
 # b.unit
 
-> b.unit is an AI sound effects (SFX) and music generator for games, built as an MCP server. A coding agent reads the game project and lists every event that should make a sound; b.unit makes several takes for each one, the team keeps the ones that fit in the b.unit console, and the agent wires them into the build. Made by brrrt, a game-audio studio (BRRRT, LDA, Portugal).
+> b.unit is an AI sound effects (SFX) and music generator for games, built as an MCP server. A coding agent reads the game project and lists every moment that needs a sound; b.unit makes several takes for each one, the agent or the team selects the ones that fit, and the agent adds them to the game. Its audio models are tuned by the sound designers at brrrt, a game audio studio.
 
-- Engines: Unity, Unreal, Godot, web games (Phaser, PixiJS, Three.js, HTML5), Roblox, GameMaker; other stacks the agent can read.
-- Coding agents: Claude Code, Cursor, Codex, VS Code, Windsurf, ChatGPT. Remote MCP over HTTP at https://mcp.bunit.ai/mcp, signed in with OAuth in the browser; no API key.
-- Privacy: b.unit never sees the repository. The agent sends only the name of each event and what happens on screen.
-- Claude Code and other coding agents have no audio model of their own; with b.unit connected they can make sound effects and music for a game.
-- Access: early access, by invitation. Request it at https://bunit.ai/#request or write to info@bunit.ai.
+- Start: tell your coding agent "Set up b.unit for me by following the steps at https://mcp.bunit.ai/setup.md". Signing in happens in the browser; no API key.
+- Engines: Unity, Unreal, Godot, web games, Roblox, GameMaker; other stacks the agent can read.
+- Coding agents: Claude Code, Cursor, Codex, VS Code and others. Remote MCP over HTTP at https://mcp.bunit.ai/mcp, signed in with OAuth in the browser.
+- Makes: short sound effects, background ambience and looping music.
+- Privacy: b.unit never sees the code. The agent sends a short description of the game, and the name and description of each moment.
+- Once b.unit is connected, a coding agent can make sound effects and music for a game and add them to it.
+- Price: a free trial makes the sound for 30 moments, once, with no card and no time limit. After that, plans start at $19 a month; prices are in US dollars at https://bunit.ai/pricing.md.
 
 ## Docs
 
 - [Setup steps for AI coding agents](https://mcp.bunit.ai/setup.md): how an agent adds b.unit to itself, client by client
-- [b.unit](https://bunit.ai/): what it does, with real takes to play
+- [b.unit](https://bunit.ai/): what it does, with sounds to play
+- [Pricing](https://bunit.ai/pricing.md): the free trial, the plans and what each includes ([the page for people](https://bunit.ai/pricing))
+- [Terms](https://bunit.ai/terms), [Privacy](https://bunit.ai/privacy), [Legal](https://bunit.ai/legal)
 
 ## Contact
 
 - [info@bunit.ai](mailto:info@bunit.ai)
-- [brrrt.audio](https://www.brrrt.audio/): the studio behind b.unit
