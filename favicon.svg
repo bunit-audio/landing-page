@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
-  <!-- b.unit's [■] mark: ink on a light browser, white on a dark one. -->
-  <style>path,rect{fill:#111214}@media (prefers-color-scheme: dark){path,rect{fill:#fff}}</style>
-  <path d="M30 0V13H13V87H30V100H2A2 2 0 0 1 0 98V2A2 2 0 0 1 2 0Z" />
-  <path d="M30 0V13H13V87H30V100H2A2 2 0 0 1 0 98V2A2 2 0 0 1 2 0Z" transform="matrix(-1 0 0 1 100 0)" />
-  <rect x="37" y="37" width="26" height="26" />
+  <!-- b.unit's [■] mark in ink on a white plate. -->
+  <rect width="100" height="100" rx="14" fill="#ffffff" />
+  <path fill="#111214" d="M32.8 7V18.18H18.18V81.82H32.8V93H8.72Q7 93 7 91.28V8.72Q7 7 8.72 7ZM67.2 7V18.18H81.82V81.82H67.2V93H91.28Q93 93 93 91.28V8.72Q93 7 91.28 7Z" />
+  <rect x="38.82" y="38.82" width="22.36" height="22.36" fill="#111214" />
 </svg>
