@@ -1,6 +1,8 @@
 # b.unit
 
-> b.unit is an AI sound effects (SFX) and music generator for games, built as an MCP server. A coding agent reads the game project and lists every moment that needs a sound; b.unit makes several takes for each one, the agent or the team selects the ones that fit, and the agent adds them to the game. Its audio models are tuned by the sound designers at brrrt, a game audio studio.
+> b.unit is an AI sound effects (SFX) and music generator for games, built as an MCP server. A coding agent reads the game project and lists every moment that needs a sound; b.unit makes several takes for each one, the agent or the team selects the ones that fit, and the agent adds them to the game.
+>
+> b.unit makes sound with its own specialist models, trained for games by the sound designers at brrrt, a game audio studio. We've trained more than 100 versions, and only the best ones make your sounds. For each moment in your game, b.unit plans the sound, chooses the right model and makes several takes. Some sounds are composed from several layers.
 
 - Start: tell your coding agent "Set up b.unit for me by following the steps at https://mcp.bunit.ai/setup.md". Signing in happens in the browser; no API key.
 - Engines: Unity, Unreal, Godot, web games, Roblox, GameMaker; other stacks the agent can read.

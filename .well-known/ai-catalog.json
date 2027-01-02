@@ -1,0 +1,21 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "b.unit",
+    "identifier": "https://bunit.ai"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:bunit.ai:game-sound-effects:mcp",
+      "displayName": "b.unit",
+      "type": "application/mcp-server-card+json",
+      "url": "https://bunit.ai/.well-known/mcp-server-card.json",
+      "tags": [
+        "game-development",
+        "game-audio",
+        "sound-effects",
+        "music"
+      ]
+    }
+  ]
+}
