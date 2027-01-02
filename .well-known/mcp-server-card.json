@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "ai.bunit/game-sound-effects",
+  "version": "1.0.0",
+  "title": "b.unit",
+  "description": "AI sound designer for your game: plans, generates and adds sound effects, ambience and music.",
+  "websiteUrl": "https://bunit.ai/?utm_source=pulsemcp&utm_medium=directory&utm_campaign=launch-2027-01",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.bunit.ai/mcp"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.bunit.ai/mcp",
+        "authentication": "oauth",
+        "cost": "free_trial"
+      }
+    ]
+  }
+}
